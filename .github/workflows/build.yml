@@ -7,14 +7,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Descargar Dobby
-        run: git clone --depth 1 https://github.com/jmpews/Dobby.git Dobby
+      - name: Descargar libreria de hooks
+        run: git clone --depth 1 https://github.com/Rprop/And64InlineHook.git And64InlineHook
 
-      - name: Arreglar ensamblador de Dobby
+      - name: Adaptar mod.cpp
         run: |
-          find Dobby -name "*.asm" -exec sed -i -E '/adrp/ s/@PAGE[[:space:]]*$//; /@PAGEOFF/ s/, ([^,]*)@PAGEOFF/, :lo12:\1/' {} +
-          grep -rn "PAGE" Dobby --include=*.asm || echo "sin PAGE restante"
-          grep -rn "lo12" Dobby --include=*.asm || true
+          sed -i 's/#include "dobby.h"/#include "And64InlineHook.hpp"/; s/DobbyHook(/A64HookFunction(/g' mod.cpp
+          grep -n "A64HookFunction" mod.cpp
+          ls And64InlineHook
 
       - name: Compilar
         run: |
