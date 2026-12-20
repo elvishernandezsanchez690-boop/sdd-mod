@@ -10,6 +10,11 @@ jobs:
       - name: Descargar Dobby
         run: git clone --depth 1 https://github.com/jmpews/Dobby.git Dobby
 
+      - name: Arreglar ensamblador de Dobby
+        run: |
+          find Dobby -name "*.asm" -exec sed -i -E 's/([A-Za-z0-9_]+)@PAGEOFF/:lo12:\1/g; s/([A-Za-z0-9_]+)@PAGE/\1/g' {} +
+          grep -rn "PAGE" Dobby --include=*.asm || echo "sin PAGE restante"
+
       - name: Compilar
         run: |
           cmake -S . -B build \
